@@ -1,0 +1,10 @@
+com\example\production\client\fallback\EquipmentClientFallback.class
+com\example\production\mapper\ProductionPlanMapper.class
+com\example\production\ProductionApplication.class
+com\example\production\client\fallback\OrderClientFallback.class
+com\example\production\controller\ProductionController.class
+com\example\production\client\OrderClient.class
+com\example\production\entity\ProductionPlan.class
+com\example\production\client\fallback\InventoryClientFallback.class
+com\example\production\client\InventoryClient.class
+com\example\production\client\EquipmentClient.class

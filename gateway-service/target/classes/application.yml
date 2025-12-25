@@ -1,0 +1,48 @@
+server:
+  port: 8080 # 网关统一端口
+
+spring:
+  application:
+    name: gateway-service
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848 # 告诉网关去哪里找 Nacos 注册中心
+    sentinel:
+      transport:
+        dashboard: localhost:8858 # 控制台地址
+    gateway:
+      discovery:
+        locator:
+          enabled: true # 开启自动发现，让网关能从 Nacos 拉取服务列表
+      # 路由规则
+      routes:
+        # 路由 1：订单服务
+        - id: order-route
+          uri: lb://order-service  # lb:// 代表 LoadBalancer，后面接 Nacos 里的服务名，即负载均衡转发给 order-service
+          predicates:
+            - Path=/api/orders/** # 凡是以 /api/orders 开头的，都转给订单服务
+
+        # 路由 2：生产服务
+        - id: production-route
+          uri: lb://production-service
+          predicates:
+            - Path=/api/production/**
+
+        # 路由 3：库存服务
+        - id: inventory-route
+          uri: lb://inventory-service
+          predicates:
+            - Path=/api/inventory/**
+
+        # 路由 4：设备服务
+        - id: equipment-route
+          uri: lb://equipment-service
+          predicates:
+            - Path=/api/equipment/**
+
+        # --- 路由 5：质量服务 (新增) ---
+        - id: quality-route
+          uri: lb://quality-service
+          predicates:
+              - Path=/api/quality/**

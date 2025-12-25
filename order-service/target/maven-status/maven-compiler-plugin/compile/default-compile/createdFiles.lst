@@ -1,0 +1,6 @@
+com\example\order\OrderApplication.class
+com\example\order\client\ProductionClient.class
+com\example\order\mapper\OrderMapper.class
+com\example\order\client\fallback\ProductionClientFallback.class
+com\example\order\Controller\OrderController.class
+com\example\order\entity\Order.class

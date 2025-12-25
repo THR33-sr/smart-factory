@@ -1,0 +1,29 @@
+server:
+  port: 8020 # 端口不能和订单服务(8010)冲突
+
+spring:
+  application:
+    name: production-service # Nacos里的名字
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+    sentinel:
+      transport:
+        dashboard: localhost:8858
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 对应数据库: smart_production
+    url: jdbc:mysql://localhost:3306/smart_production?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: "123456"
+
+feign:
+  sentinel:
+    enabled: true # 开启 Feign 对 Sentinel 的支持
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"

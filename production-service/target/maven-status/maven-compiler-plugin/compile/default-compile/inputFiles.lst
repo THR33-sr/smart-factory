@@ -1,0 +1,10 @@
+F:\实训\微服务\期末作业\smart-factory\production-service\src\main\java\com\example\production\ProductionApplication.java
+F:\实训\微服务\期末作业\smart-factory\production-service\src\main\java\com\example\production\client\fallback\EquipmentClientFallback.java
+F:\实训\微服务\期末作业\smart-factory\production-service\src\main\java\com\example\production\client\InventoryClient.java
+F:\实训\微服务\期末作业\smart-factory\production-service\src\main\java\com\example\production\mapper\ProductionPlanMapper.java
+F:\实训\微服务\期末作业\smart-factory\production-service\src\main\java\com\example\production\client\EquipmentClient.java
+F:\实训\微服务\期末作业\smart-factory\production-service\src\main\java\com\example\production\client\fallback\OrderClientFallback.java
+F:\实训\微服务\期末作业\smart-factory\production-service\src\main\java\com\example\production\controller\ProductionController.java
+F:\实训\微服务\期末作业\smart-factory\production-service\src\main\java\com\example\production\entity\ProductionPlan.java
+F:\实训\微服务\期末作业\smart-factory\production-service\src\main\java\com\example\production\client\OrderClient.java
+F:\实训\微服务\期末作业\smart-factory\production-service\src\main\java\com\example\production\client\fallback\InventoryClientFallback.java

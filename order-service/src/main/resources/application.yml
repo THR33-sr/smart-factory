@@ -1,0 +1,32 @@
+server:
+  port: 8010
+
+spring:
+  application:
+    name: order-service  # 微服务在Nacos中的名字
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848 # Nacos服务端地址
+   # 新增 Sentinel 配置
+    sentinel:
+      transport:
+        dashboard: localhost:8858 # 控制台地址
+        port: 8719 # 客户端监控端口（如果被占用会自动+1，不用管）
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 对应数据库: smart_order
+    url: jdbc:mysql://localhost:3306/smart_order?useUnicode=true&characterEncoding=utf-8&serverTimezone=Asia/Shanghai
+    username: root
+    password: "123456"
+# 开启 Feign 对 Sentinel 的支持
+feign:
+  sentinel:
+    enabled: true
+
+# 暴露监控端点(方便后续查看服务状态)
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
